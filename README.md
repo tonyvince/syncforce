@@ -26,6 +26,15 @@ This application syncs data from salesforce to the database and display the data
   $ bundle exec rspec
   ```
 
+### Lint and security checks
+The same checks run in CI (Rails 8.1 defaults):
+  ```sh
+  $ bin/rubocop          # style (rubocop-rails-omakase); add -a to autocorrect
+  $ bin/brakeman         # static security analysis
+  $ bin/bundler-audit    # gems with known vulnerabilities
+  $ bin/importmap audit  # JavaScript pins with known vulnerabilities
+  ```
+
 ### Installation and development setup
 Make sure you have the Ruby version in `.ruby-version` before installation (no Node needed)
 
