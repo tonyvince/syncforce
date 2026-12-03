@@ -1,0 +1,18 @@
+<table>
+  <thead>
+    <tr>
+      <th><%= t('dealers.salesforce_id') %></th>
+      <th><%= t('dealers.name') %></th>
+      <th><%= t('dealers.address') %></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% dealers.each do |dealer| %>
+      <tr>
+        <td><%= dealer.salesforce_id %></td>
+        <td><%= dealer.name %></td>
+        <td><%= [dealer.street, dealer.city, dealer.state, dealer.zipcode, dealer.country].compact_blank.join(' ') %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
