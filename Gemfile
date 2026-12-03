@@ -18,8 +18,6 @@ gem 'puma', '>= 7.0'
 # Salesforce ruby client
 gem 'restforce', '~> 8.0'
 gem 'rails', '~> 8.1.4'
-# Linting using rubocop
-gem 'rubocop-rails', require: false
 # Asset pipeline (Rails 8 default)
 gem 'propshaft'
 # Use sqlite3 as the database for Active Record
@@ -34,6 +32,12 @@ gem 'importmap-rails'
 gem 'stimulus-rails'
 
 group :development, :test do
+  # Audits gems for known security defects (use config/bundler-audit.yml to ignore issues)
+  gem 'bundler-audit', require: false
+  # Static analysis for security vulnerabilities [https://brakemanscanner.org/]
+  gem 'brakeman', require: false
+  # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
+  gem 'rubocop-rails-omakase', require: false
   # Adds pay fro debugging.
   gem 'pry-rails', '>= 0.3.9'
   # rspec for testing
