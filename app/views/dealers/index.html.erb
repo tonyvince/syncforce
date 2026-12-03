@@ -1,19 +1,23 @@
 <div class="container first">
+  <% flash.each do |type, message| %>
+    <p class="flash flash-<%= type %>"><%= message %></p>
+  <% end %>
   <div class="row">
     <div class="column">
-      <%= react_component('DealerList', { dealers: @records, idHeading: t('dealers.salesforce_id'),
-                                    nameHeading: t('dealers.name'), addressHeading: t('dealers.address') }) %>
+      <%= render 'list', dealers: @records %>
     </div>
     <div class="column">
       <h2 class="text-center"><%= t('dealers.map') %></h2>
-      <%= react_component('DealerMap', { mapdata: @records.pluck(:latitude, :longitude, :name), map_api_key: ENV['maps_api_key'] }) %>
+      <div class="dealer-map" data-controller="dealer-map"
+           data-dealer-map-markers-value="<%= @records.pluck(:latitude, :longitude, :name).to_json %>"
+           data-dealer-map-api-key-value="<%= ENV['maps_api_key'] %>"></div>
         <div class="clearfix"></div>
         <div class="row">
           <div class="column">
             <%== pagy_nav(@pagy) %>
           </div>
           <div id="sync-button">
-            <%= button_to t('dealers.sync_data'), dealers_path, method: :post, remote: true, class: "button button-outline", data: { disable_with: 'Syncing...' } %>
+            <%= button_to t('dealers.sync_data'), dealers_path, class: "button button-outline", data: { turbo_submits_with: 'Syncing...' } %>
           </div>
         </div>
     </div>

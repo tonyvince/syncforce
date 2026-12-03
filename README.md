@@ -1,6 +1,6 @@
 # Sync salesforce dealer data
 
-[![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy) [![CircleCI](https://circleci.com/gh/tonyvince/syncforce.svg?style=svg)](https://circleci.com/gh/tonyvince/syncforce)
+[![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy) [![CI](https://github.com/tonyvince/syncforce/actions/workflows/ci.yml/badge.svg)](https://github.com/tonyvince/syncforce/actions/workflows/ci.yml)
 
 This application syncs data from salesforce to the database and display the data in a map
 
@@ -8,13 +8,12 @@ This application syncs data from salesforce to the database and display the data
 
 ### Tech
   - Backend
-    - Ruby 2.7.1
-    - Rails 6.0.3
+    - Ruby 4.0
+    - Rails 8.1
     - [Delayed Job](https://rubydoc.info/gems/delayed_job/2.1.4/frames)
   - Frontend
-    - Webpack
-    - React
-    - [react-google-charts](https://www.npmjs.com/package/react-google-charts)
+    - Hotwire (Turbo, Stimulus) with import maps and Propshaft: no Node build step
+    - [Google GeoChart](https://developers.google.com/chart/interactive/docs/gallery/geochart)
     - [Milligram](https://milligram.io/)
   - Database
     - sqlite3
@@ -28,7 +27,7 @@ This application syncs data from salesforce to the database and display the data
   ```
 
 ### Installation and development setup
-Make sure you have Ruby 2.7.1 before installation
+Make sure you have the Ruby version in `.ruby-version` before installation (no Node needed)
 
 ```sh
 $ git clone git@github.com:tonyvince/syncforce.git
@@ -53,14 +52,14 @@ Start background job worker...
 ```sh
 $ rails jobs:work
 ```
-start server..
+Start server..
 
 ```sh
-$ rails server
+$ bin/dev
 ```
 ### Todos
 
- - [] Add map interactions using react hooks
+ - [] Add map interactions (Stimulus)
 
 License
 ----

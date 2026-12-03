@@ -2,7 +2,7 @@ body {
   margin:0;
 }
 .first {
-    top:10vh;
+    padding-top: 9rem; /* clear the fixed .header */
 }
 a {
     color: #9b4dca;
@@ -96,9 +96,6 @@ a {
   }
   /* 48em = 768px */
     @media (min-width: 48em) {
-    .first {
-        top:11vh;
-    }
       .header li {
       float: left;
     }

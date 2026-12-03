@@ -11,16 +11,16 @@ RSpec.describe 'Dealers', type: :request do
   describe 'POST /create' do
     let(:sf_client) { double('SalesforceService') }
     let(:results) { [] }
-    let(:subject) { post dealers_path, params: { format: :js } }
+    let(:subject) { post dealers_path }
 
     before do
       allow(SalesforceService).to receive(:call) { sf_client }
       allow(sf_client).to receive(:query).with(DealersSyncService::QUERY) { results }
     end
 
-    it 'returns http success' do
+    it 'redirects back to the dealer list' do
       subject
-      expect(response).to have_http_status(:success)
+      expect(response).to redirect_to(dealers_path)
     end
 
     context 'when dealears are present in salesforce' do
