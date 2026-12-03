@@ -24,7 +24,7 @@ RSpec.describe 'Dealers', type: :request do
     end
 
     context 'when dealears are present in salesforce' do
-      let(:results) { [dealer_1] }
+      let(:results) { [ dealer_1 ] }
       let(:dealer_1) do
         double('dealer', Id: '101ob3', Name: 'REI - Dublin', POS_Street__c: '12485 1re Avenue',
                          POS_City__c: 'St-Georges', POS_ZIP__c: 'G5Y 2E3', POS_Country__c: 'Ireland',

@@ -5,7 +5,7 @@ class SyncDealers
   include Interactor
 
   def call
-    context.fail!(message: 'salesforce_sync.busy') if syncing?
+    context.fail!(message: "salesforce_sync.busy") if syncing?
 
     context.job_id = SyncDealersJob.perform_later.provider_job_id
   end
