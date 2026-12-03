@@ -10,7 +10,7 @@ class DealersController < ApplicationController
     result = SyncDealers.call
 
     if result.success?
-      redirect_to dealers_path, notice: t('dealers.sync_disabled')
+      redirect_to dealers_path, notice: t("dealers.sync_disabled")
     else
       redirect_to dealers_path, alert: t(result.message)
     end

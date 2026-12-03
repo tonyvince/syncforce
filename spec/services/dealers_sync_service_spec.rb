@@ -11,7 +11,7 @@ describe DealersSyncService do
   end
 
   context 'when dealer data is present' do
-    let(:results) { [dealer_1, dealer_2] }
+    let(:results) { [ dealer_1, dealer_2 ] }
     let(:dealer_1) do
       double('dealer', Id: '101ob3', Name: 'REI - Dublin', POS_Street__c: '12485 1re Avenue',
                        POS_City__c: 'St-Georges', POS_ZIP__c: 'G5Y 2E3', POS_Country__c: 'Ireland',
@@ -57,7 +57,7 @@ describe DealersSyncService do
                         state: dealer_2.POS_State__c, phone: dealer_2.POS_Phone__c,
                         latitude: dealer_2.Dealer_Latitude__c, longitude: dealer_2.Dealer_Longitude__c
       end
-      let(:results) { [dealer_1] }
+      let(:results) { [ dealer_1 ] }
 
       it 'deletes dealer record from system database' do
         expect { subject }.to change { Dealer.count }.by(-1)
